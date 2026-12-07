@@ -1,0 +1,38 @@
+[
+  {
+    "rank": 1,
+    "severity": "CRITICAL",
+    "service": "payment-api",
+    "error_type": "BankGatewayTimeout",
+    "count": 3,
+    "sample_message": "Timeout while calling bank gateway (5000ms)",
+    "root_cause_hypothesis": "External bank payment gateway latency exceeded the 5000ms read timeout threshold, or outbound network congestion/rate-limiting is delaying responses."
+  },
+  {
+    "rank": 2,
+    "severity": "CRITICAL",
+    "service": "db-pool",
+    "error_type": "ConnectionPoolExhausted",
+    "count": 3,
+    "sample_message": "Too many connections (max=100)",
+    "root_cause_hypothesis": "Concurrent traffic spikes or unclosed database connections caused active sessions to hit the 100-connection ceiling, potentially amplified by slow queries."
+  },
+  {
+    "rank": 3,
+    "severity": "HIGH",
+    "service": "auth-service",
+    "error_type": "InvalidJWTSignature",
+    "count": 1,
+    "sample_message": "JWT signature invalid user_id=3310",
+    "root_cause_hypothesis": "Token tampering by the client, signing key mismatch after a secret rotation, or a token issued by an incompatible environment."
+  },
+  {
+    "rank": 4,
+    "severity": "MEDIUM",
+    "service": "catalog-api",
+    "error_type": "NullPointerException",
+    "count": 1,
+    "sample_message": "NullPointerException in ProductMapper line 88",
+    "root_cause_hypothesis": "Missing null-check in ProductMapper.java (line 88) when mapping a product record that has an unexpected null attribute in the database or cache."
+  }
+]
